@@ -1,11 +1,16 @@
 // Reads refunds and disputes through the Dashboard session. Read-only: every call here is a GET.
 import stripeApiFetch from "@stripe/ui-extension-sdk/api_fetch";
+// Stripe's placeholder, not a real key: the Dashboard session does the signing, but it now
+// refuses calls that don't carry this exact header.
+import { AUTHORIZATION_HEADER, AUTHORIZATION_VALUE } from "@stripe/ui-extension-sdk/http_client";
 import type { Raw } from "./analyze";
 
 type Page = { data: Raw[]; has_more: boolean };
 
 async function page(path: string, params: Record<string, string>): Promise<Page> {
-  const res = await stripeApiFetch(`${path}?${new URLSearchParams(params).toString()}`);
+  const res = await stripeApiFetch(`${path}?${new URLSearchParams(params).toString()}`, {
+    headers: { [AUTHORIZATION_HEADER]: AUTHORIZATION_VALUE },
+  });
   const body = (res.json || {}) as Raw;
   if (!res.ok) throw new Error(body?.error?.message || `Stripe answered with an error (${res.status}).`);
   return { data: Array.isArray(body.data) ? body.data : [], has_more: !!body.has_more };

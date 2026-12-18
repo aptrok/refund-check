@@ -173,7 +173,7 @@ export function Sizes({ report }: { report: Report }) {
       </Table>
       {hint ? (
         <Box css={{ font: "body" }}>
-          Below {money(hint.below, main)}, none of your {hint.count.toLocaleString("en-US")} refunds went wrong ({Math.round(hint.share * 100)}% of them).
+          Below {money(hint.below, main)}, none of your {hint.count.toLocaleString("en-US")} refunds went wrong. That’s {Math.round(hint.share * 100)}% of all your refunds.
         </Box>
       ) : null}
       <Box css={{ font: "caption", color: "secondary" }}>Went wrong means refunded twice, or disputed as well as refunded.</Box>

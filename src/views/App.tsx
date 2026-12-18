@@ -73,7 +73,13 @@ const App = (_context: ExtensionContextValue) => {
           </Box>
         </Box>
       ) : state.kind === "error" ? (
-        <Banner type="critical" title="Couldn't read your refunds" description={state.message} actions={<Button onPress={check}>Try again</Button>} />
+        <Banner type="critical" title="Couldn't read your refunds" description={state.message} actions={
+            <Box css={{ stack: "x", gap: "small" }}>
+              <Button onPress={check}>Try again</Button>
+              <Button onPress={example}>See an example</Button>
+            </Box>
+          }
+        />
       ) : state.report.checked === 0 ? (
         <Box css={{ stack: "y", gap: "medium", alignX: "center", paddingY: "xlarge" }}>
           <Box css={{ font: "heading" }}>No refunds in the last {DAYS} days</Box>

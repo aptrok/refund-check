@@ -50,7 +50,7 @@ function account(r: Report) {
       `<ul>${r.repeat.map((c) => row(c.who, `${plural(c.count, "refund")} · ${money(c.total, c.currency)}`)).join("")}</ul>`),
     section("Refunds by size", "",
       table("Size", r.bands.map((b) => ({ label: bandLabel(b, r.main), count: b.count, wrong: b.wrong }))) +
-      (r.hint ? `<p class="hint">Below ${money(r.hint.below, r.main)}, none of your ${n(r.hint.count)} refunds went wrong (${Math.round(r.hint.share * 100)}% of them).</p>` : "") +
+      (r.hint ? `<p class="hint">Below ${money(r.hint.below, r.main)}, none of your ${n(r.hint.count)} refunds went wrong. That’s ${Math.round(r.hint.share * 100)}% of all your refunds.</p>` : "") +
       `<p class="cap">Went wrong means refunded twice, or disputed as well as refunded.</p>`),
     ...Object.entries(r.splits).slice(0, 1).map(([key, rows]) => section(`By ${key}`, `From the ${key} field in your refunds' metadata.`, table(key[0].toUpperCase() + key.slice(1), rows.map((x) => ({ label: x.value, count: x.count, wrong: x.wrong }))))),
     r.unrecorded.count ? section("Refunds that don't say who or why", `${plural(r.unrecorded.count, "refund")} of ${n(r.done)} have no reason and no metadata. Add a reason, and a field such as source=agent, when you refund, so you can check them later.`,
