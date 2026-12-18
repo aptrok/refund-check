@@ -1,0 +1,30 @@
+{
+  "id": "com.aptrok.refund-check",
+  "version": "0.1.0",
+  "name": "Refund Check",
+  "icon": "./icon.png",
+  "distribution_type": "public",
+  "sandbox_install_compatible": true,
+  "permissions": [
+    {
+      "permission": "charge_read",
+      "purpose": "Reads your refunds and the payments they belong to, to find refunds that were made twice or never went through."
+    },
+    {
+      "permission": "dispute_read",
+      "purpose": "Reads your disputes, to find refunded payments that customers also disputed."
+    }
+  ],
+  "ui_extension": {
+    "views": [
+      {
+        "viewport": "stripe.dashboard.drawer.default",
+        "component": "App"
+      },
+      {
+        "viewport": "stripe.dashboard.payment.detail",
+        "component": "PaymentCheck"
+      }
+    ]
+  }
+}

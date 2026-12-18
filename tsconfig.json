@@ -1,0 +1,10 @@
+{
+  "extends": "@stripe/ui-extension-tools/tsconfig.ui-extension",
+  "compilerOptions": {
+    "target": "ES2020",
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "src"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "refund-check",
+  "version": "0.1.0",
+  "description": "A Stripe app that finds refunds that went wrong: refunded and disputed, refunded twice, or never went through.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "preview": "node --experimental-strip-types --no-warnings preview/build.ts"
+  },
+  "dependencies": {
+    "@stripe/ui-extension-sdk": "^9.5.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@stripe/ui-extension-tools": "^0.1.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}
